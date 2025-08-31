@@ -10,9 +10,7 @@ import java.util.Calendar;
 public class KadaiFirstController {
 	
 	@GetMapping("/dayofweek/{date}")
-	/*DayOfWeekは、7曜日(月曜日、火曜日、水曜日、木曜日、金曜日、土曜日、日曜日)を表す列挙型です。
-    テキストの列挙名に加えて、各曜日にint値があります。 1 (月曜日)から7 (日曜日)までになります*/
-	public String dispDayOfWeek(@PathVariable String date) {
+		public String dispDayOfWeek(@PathVariable String date) {
 		String yyyy = date.substring(0, 4);
 		String mm = date.substring(4, 6);
 		String dd = date.substring(6);
@@ -22,41 +20,68 @@ public class KadaiFirstController {
 		int month = Integer.parseInt(mm);
 		int day = Integer.parseInt(dd);
 		
-		//Calendarに設定する
+		//Calendarに設定する(日曜=1, 土曜=7)
 		Calendar cal = Calendar.getInstance();
 		cal.set(year, month -1, day);		
 		
 		//dayofweekで数値を1-7で返す
 		int dayofweek = cal.get(Calendar.DAY_OF_WEEK); 	
 		
-		//1-7を曜日の文字列に変換する Lesson4 switch か　if　分岐
+		//1-7を曜日の文字列に変換する
 		String days;
 		switch(dayofweek) {
-		case Calendar.MONDAY:
+		case 1:
+			days = "Sunday";
+			break;
+		case 2:
 			days = "Monday";
 			break;
-		case Calendar.TUESDAY:
-			days = "Tuesday";
-			break;
-		case Calendar.WEDNESDAY:
-		    days = "Wednesday";
+		case 3:
+		    days = "Tuesday";
 		    break;
-		case Calendar.THURSDAY:
+		case 4:
+			days = "Wednesday";
+			break;
+		case 5:
 			days = "Thursday";
 			break;
-		case Calendar.FRIDAY:
+		case 6:
 			days = "Friday";
 			break;
-		case Calendar.SATURDAY:
+		case 7:
 			days = "Saturday";
-			break;
-		case Calendar.SUNDAY:
-			days = "Sunday";
 			break;
 		default:
 			days = null;
 		}
 		return days;
-	}	
+	}
+	
+	@GetMapping("/plus/{val1}/{val2}")
+	public String calcPlus(@PathVariable("val1")int val1, @PathVariable("val2")int val2) {
+		int res = val1 + val2;
+		return "実行結果：" + res;
+	}
+	
+	@GetMapping("/minus/{val1}/{val2}")
+	public String calcMinus(@PathVariable("val1")int val1, @PathVariable("val2")int val2) {
+		int res = val1 - val2;
+		return "実行結果：" + res;
+	}
+	
+	@GetMapping("/times/{val1}/{val2}")
+	public String calcTimes(@PathVariable("val1")int val1, @PathVariable("val2")int val2) {
+		int res = val1 * val2;
+		return "実行結果：" + res;
+	}
+
+	@GetMapping("/divide/{val1}/{val2}")
+	public String calcDivide(@PathVariable("val1")double val1, @PathVariable("val2")double val2) {
+		if(val2 == 0) {
+			return "エラーです！0で割ることはできません";
+		}
+		double res = val1 / val2;
+		return "実行結果：" + res;
+	}
 	
 }
